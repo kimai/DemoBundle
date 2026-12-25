@@ -3,7 +3,7 @@
     "description": "Showcase plugin for Kimai, with demos for many extension points within the core",
     "homepage": "https://github.com/Keleo/DemoBundle",
     "type": "kimai-plugin",
-    "version": "2.10.0",
+    "version": "2.11.0",
     "keywords": [
         "kimai",
         "kimai-plugin"
@@ -32,7 +32,7 @@
             "symfony/runtime": false
         },
         "platform": {
-            "php": "8.2"
+            "php": "8.3"
         },
         "preferred-install": {
             "*": "dist"

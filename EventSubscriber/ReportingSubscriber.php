@@ -24,7 +24,7 @@ final class ReportingSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            ReportingEvent::class => ['onReporting'],
+            ReportingEvent::class => 'onReporting',
         ];
     }
 
