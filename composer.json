@@ -26,6 +26,12 @@
             "KimaiPlugin\\DemoBundle\\": ""
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "vendor/kimai/kimai/tests/",
+            "KimaiPlugin\\DemoBundle\\Tests\\": "tests/"
+        }
+    },
     "config": {
         "allow-plugins": {
             "symfony/flex": false,
@@ -35,6 +41,7 @@
             "php": "8.3"
         },
         "preferred-install": {
+            "kimai/kimai": "source",
             "*": "dist"
         },
         "sort-packages": true
@@ -44,6 +51,7 @@
         "codestyle-fix": "vendor/bin/php-cs-fixer fix",
         "codestyle-check": "vendor/bin/php-cs-fixer fix --dry-run --verbose --using-cache=no --show-progress=none --format=checkstyle",
         "phpstan": "vendor/bin/phpstan analyse . --configuration=phpstan.neon",
+        "tests": "vendor/bin/phpunit",
         "linting": [
             "composer validate --strict --no-check-version",
             "@codestyle-check",
@@ -51,6 +59,8 @@
         ]
     },
     "require-dev": {
+        "dama/doctrine-test-bundle": "^8.0",
+        "doctrine/doctrine-fixtures-bundle": "^3.2",
         "friendsofphp/php-cs-fixer": "^3.0",
         "kimai/kimai": "dev-main",
         "phpstan/phpstan": "^2.0",
@@ -58,7 +68,13 @@
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "symfony/browser-kit": "^6.0",
         "symfony/console": "^6.0",
-        "symfony/event-dispatcher": "^6.0"
+        "symfony/css-selector": "^6.0",
+        "symfony/debug-bundle": "^6.0",
+        "symfony/dom-crawler": "^6.0",
+        "symfony/event-dispatcher": "^6.0",
+        "symfony/web-profiler-bundle": "^6.0"
     }
 }

@@ -7,21 +7,40 @@ on:
 jobs:
     tests:
         runs-on: ubuntu-latest
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: kimai
+                    MYSQL_DATABASE: kimai
+                ports:
+                    - 3306/tcp
+                options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
         strategy:
             matrix:
                 php: ['8.3', '8.4', '8.5']
 
         name: Linting - PHP ${{ matrix.php }}
         steps:
-            - uses: actions/checkout@v6
+            - uses: actions/checkout@v7
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
                   coverage: none
-                  extensions: intl
+                  extensions: intl, mysql
             - name: Allow advisory-affected transitive deps to resolve
               run: composer config -g policy.advisories.block false || composer config -g audit.block-insecure false || true
-            - run: composer install --no-progress
+            - name: Install Symfony Flex globally, it restricts all Symfony packages to SYMFONY_REQUIRE
+              run: |
+                  composer global config --no-plugins allow-plugins.symfony/flex true
+                  composer global require --no-progress --no-scripts --no-plugins symfony/flex
+            - name: Install dependencies
+              run: composer update --no-progress
+              env:
+                  SYMFONY_REQUIRE: 6.4.*
             - run: composer validate --strict --no-check-version
             - run: composer codestyle-check
             - run: composer phpstan
+            - run: composer tests
+              env:
+                  DATABASE_URL: mysql://root:kimai@127.0.0.1:${{ job.services.mysql.ports['3306'] }}/kimai?charset=utf8mb4&serverVersion=8.4.0

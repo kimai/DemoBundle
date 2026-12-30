@@ -3,6 +3,7 @@
 Compatibility: requires minimum Kimai 2.44.0
 
 - Drop PHP 8.2 support in CI
+- Added tests and run them in CI
 
 ## Version 2.10.0
 
