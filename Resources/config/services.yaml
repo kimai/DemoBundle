@@ -11,6 +11,8 @@ services:
         exclude:
             - '../../Migrations/'
             - '../../Resources/'
+            - '../../tests/'
+            - '../../vendor/'
 
     KimaiPlugin\DemoBundle\Controller\:
         resource: '../../Controller'
