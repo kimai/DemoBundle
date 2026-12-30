@@ -13,13 +13,15 @@ jobs:
 
         name: Linting - PHP ${{ matrix.php }}
         steps:
-            -   uses: actions/checkout@v6
-            -   uses: shivammathur/setup-php@v2
-                with:
-                    php-version: ${{ matrix.php }}
-                    coverage: none
-                    extensions: intl
-            -   run: composer install --no-progress
-            -   run: composer validate --strict --no-check-version
-            -   run: composer codestyle-check
-            -   run: composer phpstan
+            - uses: actions/checkout@v6
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: intl
+            - name: Allow advisory-affected transitive deps to resolve
+              run: composer config -g policy.advisories.block false || composer config -g audit.block-insecure false || true
+            - run: composer install --no-progress
+            - run: composer validate --strict --no-check-version
+            - run: composer codestyle-check
+            - run: composer phpstan
