@@ -43,7 +43,7 @@ $fixer
         'single_import_per_statement' => true,
         'single_line_after_imports' => true,
         'switch_case_semicolon_to_colon' => true,
-        'switch_case_space' => true,
+        'colon_space' => ['space_before_case' => 'none', 'space_before_named_argument' => 'none', 'space_before_return_type' => 'one'],
         'array_syntax' => [
             'syntax' => 'short'
         ],
@@ -82,7 +82,7 @@ $fixer
         'no_multiline_whitespace_around_double_arrow' => true,
         'no_short_bool_cast' => true,
         'no_singleline_whitespace_before_semicolons' => true,
-        'no_spaces_around_offset' => true,
+        'spaces_around_offset' => ['inside' => 'none', 'outside' => 'none'],
         'no_trailing_comma_in_singleline' => true,
         'no_unneeded_braces' => true,
         'no_unneeded_final_method' => true,
