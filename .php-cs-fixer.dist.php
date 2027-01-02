@@ -122,7 +122,6 @@ $fixer
         'phpdoc_types' => true,
         'phpdoc_var_without_name' => true,
         'protected_to_private' => true,
-        'return_type_declaration' => true,
         'semicolon_after_instruction' => true,
         'short_scalar_cast' => true,
         'blank_lines_before_namespace' => ['min_line_breaks' => 2, 'max_line_breaks' => 2],
