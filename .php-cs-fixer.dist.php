@@ -43,7 +43,7 @@ $fixer
         'single_import_per_statement' => true,
         'single_line_after_imports' => true,
         'switch_case_semicolon_to_colon' => true,
-        'colon_space' => ['space_before_case' => 'none', 'space_before_named_argument' => 'none', 'space_before_return_type' => 'one'],
+        'colon_space' => ['space_before_case' => 'none', 'space_before_named_argument' => 'none', 'space_before_return_type' => 'none'],
         'array_syntax' => [
             'syntax' => 'short'
         ],
